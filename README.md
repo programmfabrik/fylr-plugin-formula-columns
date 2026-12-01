@@ -315,6 +315,25 @@ A column that has not even been saved is in no data model at all. The formula is
 run once against the record and the returned value is shown, but nothing is written
 into a column. Again the output says so.
 
+## Running the formulas over many records
+
+From fylr 6.36 the task manager offers the task module **Run formula columns**. It
+runs the formulas of every record its search finds, without opening and saving each
+record: after adding or changing a formula, or when the linked records or an external
+API a formula reads have changed.
+
+* A record gets a new version only if a formula column gets a different value. It is
+  saved like any other save, so the formulas run once more and store their values.
+* A record with a failing formula is not saved. It counts as failed, the error is in
+  the task log and it gets the error tags of the task.
+* Only the formula columns in the mask a record is found with are compared. A column
+  outside that mask is updated only when the record is saved for another reason.
+* Tags, incremental runs and the schedule are the ones of every search task in fylr.
+* The formulas run as the owner of the task. "Run as a user plugin" has no effect here.
+* `objCurr` is the stored record, so a formula that keeps the stored value when its
+  input did not change ([see above](#only-compute-when-the-input-changed)) keeps it
+  here too.
+
 ## API
 
 ### POST /api/v1/plugin/extension/formula-columns/test
