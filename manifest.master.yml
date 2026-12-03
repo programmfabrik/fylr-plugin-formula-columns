@@ -55,6 +55,29 @@ extensions:
             - type: "value"
               value: "%info.json%"
 
+# fylr 6.36+: a background task that runs the formulas over a search. Older
+# fylr versions ignore task_modules.
+task_modules:
+  - name: run_formulas
+    kind: search
+    displayname:
+      de-DE: Formelspalten berechnen
+      en-US: Run formula columns
+    description:
+      de-DE: Berechnet die Formelspalten der gefundenen Objekte und speichert nur die Objekte, bei denen sich ein Wert ändert.
+      en-US: Runs the formula columns of the objects found and saves only the objects with a changed value.
+    exec:
+      service: "node"
+      commands:
+        - prog: "node"
+          stdin:
+            type: body
+          stdout:
+            type: body
+          args:
+            - type: "value"
+              value: "%_exec.pluginDir%/server/FormulaColumnsTask.js"
+
 custom_events:
   FORMULA_COLUMNS_DEBUG: {}
   FORMULA_COLUMNS_ERROR: {}

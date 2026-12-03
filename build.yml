@@ -7,6 +7,7 @@ server:
   install:
     - server/FormulaColumnsServer.js
     - server/FormulaColumnsTest.js
+    - server/FormulaColumnsTask.js
     - lib
     - l10n
 
